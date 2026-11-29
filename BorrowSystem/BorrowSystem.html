@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <title>Borrow-Return System</title>
+    <link rel="shortcut icon" href="icon.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function submited() {
+            let nxdate = changedue();
+            let rebook = document.getElementById("return").value;
+            fine(rebook, nxdate);
+        }
+        function fine(a_dte, b_dte) {
+            const minute = 1000 * 60;
+            const hour = minute * 60;
+            const day = hour * 24;
+            let rebook = new Date(a_dte).getTime() / day;
+            let nxdate = new Date(b_dte).getTime() / day;
+            let dt = Math.abs(rebook - nxdate) * 5;
+            if (rebook <= nxdate) {
+                document.getElementById("demo").innerHTML = "คืนสำเร็จ (ไม่มีค่าปรับ)";
+            } else if (rebook > nxdate) {
+                document.getElementById("demo").innerHTML = "คืนเกินกำหนด มีค่าปรับเป็นจำนวน " + dt + " บาท";
+            } else {
+                document.getElementById("demo").innerHTML = "กรุณาระบุวันคืน";
+            }
+        }
+        function changedue() {
+            let isStaff = document.getElementById("staff").checked;
+            let isStudent = document.getElementById("student").checked;
+            let curdate = document.getElementById("borrow").valueAsDate;
+            let nxdate = new Date(curdate);
+            if (isStaff) {
+                nxdate.setDate(nxdate.getDate() + 30);
+                document.getElementById("due").valueAsDate = nxdate;
+
+            } else if (isStudent) {
+                nxdate.setDate(nxdate.getDate() + 15);
+                document.getElementById("due").valueAsDate = nxdate;
+            } else {
+                alert("กรุณาระบุประเภทสมาชิก")
+            }
+            let yyyy = curdate.getFullYear();
+            let m = curdate.getMonth()+1;
+            let d = curdate.getDate();
+            let mm = (m<10)? "0"+m:m;
+            let dd = (d<10)? "0"+d:d
+            let min_date = yyyy + "-" + mm + "-" + dd;
+            document.getElementById("return").min = min_date;
+            return nxdate;
+        }
+        function setDefault() {
+            document.getElementById("form").reset();
+            document.getElementById("borrow").min = new Date().toISOString().split("T")[0];
+            document.getElementById("borrow").valueAsDate = new Date();
+            document.getElementById("demo").innerHTML = "";
+        }
+    </script>
+</head>
+
+<body onload="setDefault()">
+    <h1> Borrow-Return System</h1>
+    <hr>
+    <form id ="form">
+        <p><label for="member">ระบุประเภทสมาชิก</label><br>
+            <input type="radio" id="staff" name="member" value="staff" onchange="changedue()">
+            <label for="staff">Staff</label>
+            <input type="radio" id="student" name="member" value="student" onchange="changedue()">
+            <label for="student">Student</label>
+        </p>
+        <label for="borrow">Borrow Date: </label>
+        <input type="date" id="borrow" name="borrow" onchange="changedue()">
+
+        <label for="due">Due Date:</label>
+        <input type="date" name="due" id="due" readonly>
+    
+        <label for="return">Return Date:</label>
+        <input type="date" id="return" name="return">
+
+        <p class="space" id="demo"></p>
+        <div class="button-group">
+            <input type="button" value="Submit" onclick="submited()"> 
+            <input type="button" value="Reset" onclick="setDefault()">
+        </div>
+    </form>
+
+</body>
+<footer>
+    Copyright 2026 &copy; by Arina Radaeng
+</footer>
+
+</html>

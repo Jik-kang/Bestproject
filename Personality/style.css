@@ -1,0 +1,325 @@
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #4facfe, #00c6ff);
+    color: #333;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    text-align: center;
+    padding: 50px 20px;
+    color: white;
+}
+
+header h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 20px;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    background: white;
+    /* จัดวางลิงกืเมนูให้อยู่ในแนวเดียวกัน */
+    display: flex;
+    /* จัดลิงก์ทั้งหมดที่อยู่ในเมนูให้อยู่ตรงกลางแถบแนวนอน */
+    justify-content: center;
+    /* เมนูยาวเกินหน้าจอให้ปัดลงมาขึ้นแถวใหม่ ไม่ตัดขอบหลุดหน้าจอ */
+    flex-wrap: wrap;
+    /* ระยะห่างเมนูแต่ละช่อง */
+    gap: 15px;
+    padding: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .15);
+    /* แถบเมนูติดตรึงอยู่บนสุดขอบของหน้าจอเสมอ */
+    position: sticky;
+    top: 0;
+}
+
+nav a {
+    text-decoration: none;
+    /* ลบเส้นใต้ลิงก์ออก */
+    color: #2196f3;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 30px;
+    /* เมื่อเม้าส์ไปชี้แล้วเปลี่ยนสี มีความลื่นไหลโดยใช้เวลา 0.3 วินาที */
+    transition: .3s;
+}
+
+nav a:hover {
+    background: #2196f3;
+    color: white;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    text-align: center;
+    padding: 40px;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.container {
+
+    width: 90%;
+    margin: 40px auto;
+    /* จัดวางองค์ประกอบข้างในให้อยู่ในรูปแบบแถวและคอลัมน์ */
+    display: grid;
+    /* การทำ Reponsive Design แบบไม่ต้องเขียนโค้ดแยกตามขนาดหน้าจอ */
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 25px;
+
+}
+
+.card {
+
+    background: rgba(255, 255, 255, .9);
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    transition: .3s;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+
+}
+
+.card:hover {
+    /* ใช้ร่วมกับ hover เวลาเอาเม้าส์ไปชี้การ์ดแล้วมันจะลอยขึ้นมา */
+    transform: translateY(-10px);
+
+}
+
+.card h2 {
+
+    margin-bottom: 15px;
+
+    color: #2196f3;
+
+}
+
+.card p {
+
+    line-height: 1.7;
+
+    margin-bottom: 25px;
+
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.button {
+
+    display: inline-block;
+
+    text-decoration: none;
+
+    color: white;
+
+    background: #2196f3;
+
+    padding: 12px 25px;
+
+    border-radius: 30px;
+
+    transition: .3s;
+
+}
+
+.button:hover {
+
+    background: #1565c0;
+
+}
+
+/* =========================
+   CONTENT PAGE
+========================= */
+
+.content {
+
+    width: 80%;
+
+    max-width: 900px;
+
+    margin: 40px auto;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .2);
+
+}
+
+.content h1 {
+
+    color: #2196f3;
+
+    margin-bottom: 20px;
+
+}
+
+.content h2 {
+
+    margin-top: 30px;
+
+    color: #444;
+
+}
+
+.content p {
+
+    line-height: 1.9;
+
+    margin-top: 10px;
+
+}
+
+.content ul {
+
+    margin-top: 15px;
+
+    margin-left: 25px;
+
+    line-height: 2;
+
+}
+
+.content iframe {
+
+    display: flex;
+
+    flex-direction: row;
+
+    width: 100%;
+
+    max-width: 320px;
+
+    aspect-ratio: 16 / 9;
+
+    margin: 20px auto;
+
+    height: auto;
+
+
+}
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back {
+
+    display: inline-block;
+
+    margin-top: 30px;
+
+    background: #2196f3;
+
+    color: white;
+
+    padding: 12px 20px;
+
+    text-decoration: none;
+
+    border-radius: 25px;
+
+}
+
+.back:hover {
+
+    background: #1565c0;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    margin-top: 50px;
+
+    background: #1565c0;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 20px;
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+/* โค้ด 282-304 จะทำงานเมื่อความกว้างของจอเล็กกว่าหรือเท่ากับ 768px */
+@media(max-width:768px) {
+
+    header h1 {
+
+        font-size: 36px;
+
+    }
+
+    .hero h2 {
+
+        font-size: 28px;
+
+    }
+
+    .content {
+
+        width: 95%;
+
+        padding: 20px;
+
+    }
+
+}

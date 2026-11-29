@@ -1,0 +1,184 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background-image: url("book.avif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #ffffff;
+    font-family: "Inter", -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+    font-family: "Lora", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.85rem;
+    color: #fcf8f2;
+    max-width: 720px;
+    margin: 2rem auto 0.5rem;
+    padding-inline: 1.5rem;
+    text-align: center;
+}
+
+hr {
+    max-width: 720px;
+    width: 90%;
+    margin: 0 auto 2rem;
+    border: none;
+    border-top: 1px solid rgba(216, 208, 188, 0.7);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 90%;
+    max-width: 420px;
+    margin: 1.5rem auto;
+    padding: 2rem 1.75rem;
+    background: #fdfbf7;
+    border: 1px solid #d4c8b5;
+    border-radius: 8px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+form>p {
+    margin: 0 0 1.1rem;
+    color: #3e2723;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4a3525;
+    margin-bottom: 0.3rem;
+}
+
+label[for="staff"],
+label[for="student"] {
+    display: inline-block;
+    font-weight: 500;
+    color: #3e2723;
+    margin-right: 1.25rem;
+    font-size: 0.95rem;
+}
+
+input[type="radio"] {
+    accent-color: #8c431d;
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    margin-right: 0.3rem;
+}
+
+form input[type="date"],
+form input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.6rem 0.75rem;
+    margin-top: 0.2rem;
+    margin-bottom: 1.2rem;
+    font-family: "Inter", sans-serif;
+    font-size: 0.95rem;
+    color: #2c1d11;
+    background: #f4eee1;
+    border: 1px solid #c8bc9e;
+    border-radius: 4px;
+
+} 
+
+input[type="date"]:focus {
+    outline: 2px solid #8c431d;
+    outline-offset: 1px;
+    border-color: #5c2c12;
+}
+
+input[type="date"]:read-only {
+    background: #e8ded1;
+    color: #6b5b4e;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+input[type="button"] {
+    font-family: "Inter", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.6rem 1.4rem;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    margin: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+input[type="button"][value="Submit"] {
+    background: #8c431d;
+    color: #fdfbf7;
+}
+
+input[type="button"][value="Submit"]:hover {
+    background: #6e3314;
+    transform: translateY(-1px);
+}
+
+input[type="button"][value="Reset"] {
+    background: #7a7067;
+    color: #fdfbf7;
+}
+
+input[type="button"][value="Reset"]:hover {
+    background: #5d544c;
+    transform: translateY(-1px);
+}
+
+#demo {
+    font-size: 0.95rem;
+    font-weight: 600;
+    min-height: 1.4em;
+    color: #a72818;
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+#demo:empty {
+    display: none;
+}
+
+footer {
+    margin-top: auto;
+    max-width: 720px;
+    width: 100%;
+    margin-inline: auto;
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid rgba(216, 208, 188, 0.5);
+    font-size: 0.85rem;
+    color: fcf8f2;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+    text-align: center;
+}
+
+.space {
+    margin-top: 0.5rem;
+}
