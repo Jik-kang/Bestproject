@@ -182,3 +182,22 @@ footer {
 .space {
     margin-top: 0.5rem;
 }
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    form {
+        width: 92%;
+        padding: 1.5rem 1.25rem;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    input[type="button"] {
+        width: 100%;
+    }
+}

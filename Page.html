@@ -4,59 +4,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="iconP.png" type="image/x-icon">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link
+        href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet">
     <title>My project</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            display:flex;
-            flex-direction: column;
-            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-content: center;
+            gap: 20px;
             min-height: 100vh;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-image: url("bg.jpg");
+            margin: 0;
+            padding: 20px;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            background: linear-gradient(rgba(250, 247, 242, 0.8), rgba(250, 247, 242, 0.8)), url("bg.jpg");
             background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             color: #3d2c20;
-            margin: 30px;
-            padding: 20px 16px;
         }
 
         h1 {
+            width: 100%;
+            text-align: center;
             color: #6f4e37;
-            border-bottom: 2px solid #687f52;
-            padding-bottom: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin: auto 0 15px 0;
+            padding-bottom: 12px;
+            position: relative;
         }
 
         .card {
-            background: #fff;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(6px);
             border: 1px solid #e0d6c8;
-            border-radius: 8px;
-            padding: 15px 20px;
-            margin-bottom: 15px;
+            border-radius: 14px;
+            padding: 28px 32px;
+            min-width: 240px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(111, 78, 55, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         a {
             text-decoration: none;
             color: #687f52;
-            font-weight: bold;
-            font-size: 18px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.01em;
+            display: block;
         }
 
         a:hover {
-            text-decoration: underline;
-        }
-
-        p {
-            margin: 5px 0 0;
-            font-size: 14px;
-            color: #666;
+            color: #4f633d;
         }
 
         footer {
             width: 100%;
-            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             margin-top: auto;
-            font-size: 13px;
+            font-size: 0.9rem;
+            letter-spacing: 0.03em;
             color: #666;
-            padding:20px;
+            padding: 20px 0 10px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                flex-wrap: nowrap;
+            }
+
+            h1 {
+                font-size: 1.9rem;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 340px;
+                padding: 22px 24px;
+            }
         }
     </style>
 </head>
@@ -66,15 +109,12 @@
     <div class="card">
         <a href="/Personality/index.html">Personality Types</a>
     </div>
-
     <div class="card">
         <a href="/Calculator/index.html">Smart Calculator</a>
     </div>
-
     <div class="card">
         <a href="/BorrowSystem/BorrowSystem.html">Borrow-Return System</a>
     </div>
-
     <footer>Arina Radaeng (Jina)</footer>
 </body>
 
